@@ -1,0 +1,258 @@
+* {
+  box-sizing: border-box;
+}
+body {
+  margin: 0;
+  font-family: Inter, sans-serif;
+  background: #fbfaf8;
+  color: #111;
+}
+.container {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 0 20px;
+}
+
+/* HEADER */
+.site-header {
+  background: #fff;
+  border-bottom: 1px solid #ddd;
+}
+
+.header-blocks {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  height: 100px;
+}
+.single-header-block {
+  flex: 1;
+  display: flex;
+}
+
+.single-header-block.logo {
+  justify-content: center;
+}
+
+.single-header-block.secondary-voices {
+  justify-content: flex-end;
+}
+
+/* LOGO */
+.header-logo img {
+  height: 40px;
+}
+
+/* NAVIGATION */
+.main-nav,
+.secondary-nav {
+  display: flex;
+}
+
+.main-header-menu,
+.secondary-header-menu,
+.lang {
+  display: flex;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  gap: 2rem;
+  align-items: center;
+}
+
+.nav-item a {
+  text-decoration: none;
+  color: var(--dark-grey-1);
+  font-weight: 500;
+  text-transform: uppercase;
+  font-size: 0.9rem;
+  position: relative;
+}
+
+/* DROPDOWN MENUS */
+.menu-item-has-children {
+  position: relative;
+}
+
+.menu-item-has-children:hover .sub-menu {
+  display: block;
+}
+
+.sub-menu {
+  display: none;
+  position: absolute;
+  top: 100%;
+  left: 0;
+  background: white;
+  box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+  min-width: 200px;
+  z-index: 1000;
+  list-style: none;
+  padding: 10px 0;
+}
+
+.sub-menu li {
+  padding: 8px 20px;
+}
+
+.sub-menu a {
+  text-transform: none;
+  font-weight: 400;
+  white-space: nowrap;
+}
+
+/* LANGUAGE SELECTOR */
+.lang {
+  margin-left: 2rem;
+}
+
+.lang-icon {
+  margin-right: 5px;
+}
+
+/* HERO */
+.hero {
+  padding: 80px 0 60px;
+  text-align: center;
+}
+.hero h1 {
+  font-family: "Playfair Display", serif;
+  font-size: 42px;
+  max-width: 900px;
+  margin: 0 auto;
+}
+
+/* GRID */
+.experiences {
+  padding: 40px 0;
+}
+.grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 30px;
+}
+
+/* CARD */
+.experience-card {
+  background: #fff;
+  border: 1px solid #ddd;
+  display: flex;
+  flex-direction: column;
+  position: relative;
+}
+
+.experience-image img {
+  width: 100%;
+  height: 220px;
+  object-fit: cover;
+  display: block;
+}
+
+.bottom-section {
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+}
+
+.title {
+  font-family: "Playfair Display", serif;
+  font-size: 18px;
+  margin: 8px 0;
+  border-bottom: 1px solid #e0e0e0;
+  padding-bottom: 12px;
+  margin-bottom: 12px;
+}
+
+.def {
+  font-size: 14px;
+  color: #555;
+  margin: 0;
+}
+
+.data-grid {
+  display: flex;
+  gap: 10px;
+  font-size: 13px;
+  color: #666;
+}
+.data-grid i {
+  color: #6b0f0f;
+  margin-right: 4px;
+}
+
+.price-title {
+  font-size: 13px;
+  text-transform: uppercase;
+  margin-bottom: 4px;
+  color: #555;
+}
+.price {
+  font-weight: 700;
+  margin: 0;
+}
+.vat {
+  font-size: 12px;
+  color: #777;
+  margin: 0;
+}
+
+.button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 8px 14px;
+  border: 1px solid #111;
+  background: transparent;
+  font-weight: 600;
+  text-decoration: none;
+  color: #111;
+  width: 100%;
+  box-sizing: border-box;
+}
+
+.button i {
+  font-size: 14px;
+}
+
+/* CARD GRANDE */
+.experience-card.large {
+  grid-column: span 3;
+}
+.experience-card.large .experience-item-content {
+  display: grid;
+  grid-template-columns: 2fr 1fr;
+  gap: 20px;
+}
+.experience-card.large .experience-image img {
+  height: 100%;
+}
+
+/* RESPONSIVE */
+@media (max-width: 900px) {
+  .grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  .experience-card.large {
+    grid-column: span 2;
+  }
+  .experience-card.large .experience-item-content {
+    grid-template-columns: 1fr;
+  }
+}
+@media (max-width: 600px) {
+  .grid {
+    grid-template-columns: 1fr;
+  }
+  .experience-card.large {
+    grid-column: span 1;
+  }
+  .hero h1 {
+    font-size: 26px;
+  }
+  .cta {
+    flex-direction: column;
+    gap: 12px;
+  }
+}
